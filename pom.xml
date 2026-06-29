@@ -10,6 +10,7 @@
     <packaging>pom</packaging>
     <modules>
         <module>Unit1</module>
+        <module>Unit2</module>
     </modules>
 
     <properties>
@@ -24,6 +25,12 @@
                 <groupId>org.springframework</groupId>
                 <artifactId>spring-context</artifactId>
                 <version>7.0.8</version>
+                <scope>compile</scope>
+            </dependency>
+            <dependency>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-starter</artifactId>
+                <version>4.1.0</version>
                 <scope>compile</scope>
             </dependency>
         </dependencies>
