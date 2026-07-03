@@ -16,6 +16,7 @@
         <module>Unit3</module>
         <module>Unit4</module>
         <module>Unit5</module>
+        <module>Unit6</module>
     </modules>
 
     <properties>

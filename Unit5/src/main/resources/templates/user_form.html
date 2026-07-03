@@ -16,6 +16,10 @@
         <label>Email</label>
         <input type="text" th:field="*{email}"/>
     </div>
+    <div class="field">
+        <label>Пароль</label>
+        <input type="password" name="password" th:value="${user.password}"/>
+    </div>
     <button type="submit" class="ui button">Сохранить</button>
     <a href="/users" class="ui button">Отмена</a>
 </form>
