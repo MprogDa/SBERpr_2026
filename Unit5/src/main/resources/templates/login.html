@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вход в систему</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/semantic-ui@2.4.2/dist/semantic.min.css">
+</head>
+<body>
+<div style="max-width: 400px; margin: 80px auto;">
+
+    <div class="ui segment">
+        <h2 class="ui header">Вход в систему</h2>
+
+        <div th:if="${param.error}" class="ui negative message">
+            Неверное имя пользователя или пароль.
+        </div>
+
+        <div th:if="${param.logout}" class="ui positive message">
+            Вы вышли из системы.
+        </div>
+
+        <form th:action="@{/login}" method="post" class="ui form">
+            <div class="field">
+                <label>Имя пользователя</label>
+                <input type="text" name="username" placeholder="Имя пользователя" autocomplete="username" required>
+            </div>
+
+            <div class="field">
+                <label>Пароль</label>
+                <input type="password" name="password" placeholder="Пароль" autocomplete="current-password" required>
+            </div>
+
+            <button type="submit" class="ui button">Войти</button>
+        </form>
+    </div>
+
+</div>
+</body>
+</html>
