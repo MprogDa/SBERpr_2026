@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Файловый менеджер</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/semantic-ui@2.4.2/dist/semantic.min.css">
+</head>
+<body>
+    <!-- текущий путь и кнопка возврат -->
+    <div class="ui segment">
+        <p><b>Текущий путь:</b> <span th:text="${curPath}"></span></p>
+       <a
+          th:href="@{/(path=${parPath})}"
+          class="ui button"> Вверх
+       </a>
+    <!-- Вывод ошибкеи -->
+    <div th:if="${error != null}" class="ui message">
+        <p th:text="${error}"></p>
+    </div>
+
+    <table th:if="${error == null}" class="ui table">
+        <thead>
+        <tr>
+            <th>Имя</th>
+            <th>Размер</th>
+         <th>Дата изменения</th>
+        </tr>
+    </thead>
+        <tbody>
+        <tr th:each="file : ${files}">
+            <td>
+                <span th:if="${file.isDirectory}">📁</span>
+                <span th:unless="${file.isDirectory}">📃</span>
+
+                <a th:if="${file.isDirectory}"
+                   th:href="@{/(path=${file.fullPath})}"
+                   th:text="${file.name}"></a>
+
+                <span th:unless="${file.isDirectory}" th:text="${file.name}"></span>
+            </td>
+            <td>
+                <!-- размер -->
+                <span th:if="${!file.isDirectory}" th:text="${file.size} + ' байт'"></span>
+                <span th:if="${file.isDirectory}">-</span>
+            </td>
+            <td th:text="${file.lastModified}"></td>
+        </tr>
+        </tbody>
+    </table>
+    </div>
+</body>
+</html>

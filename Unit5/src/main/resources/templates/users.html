@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Пользователи</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/semantic-ui@2.4.2/dist/semantic.min.css">
+</head>
+<body>
+<h2>Список пользователей</h2>
+<a href="/users/new" class="ui button">Добавить пользователя</a>
+
+<table class="ui table">
+    <thead>
+    <tr>
+        <th>Имя</th>
+        <th>Email</th>
+        <th></th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="user : ${users}">
+        <td>
+            <a th:href="@{/users/{id}/books(id=${user.id})}" th:text="${user.name}"></a>
+        </td>
+        <td th:text="${user.email}"></td>
+        <td>
+            <a th:href="@{/users/{id}/edit(id=${user.id})}" class="ui button">Редактировать</a>
+            <a th:href="@{/users/{id}/delete(id=${user.id})}" class="ui red button" onclick="return confirm('Удалить пользователя и все его книги?')">Удалить</a>
+        </td>
+    </tr>
+    </tbody>
+</table>
+</body>
+</html>
