@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Пользователь</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/semantic-ui@2.4.2/dist/semantic.min.css">
+</head>
+<body>
+<h2>Форма пользователя</h2>
+<form th:action="@{/users}" th:object="${user}" method="post" class="ui form">
+    <input type="hidden" th:field="*{id}"/>
+    <div class="field">
+        <label>Имя</label>
+        <input type="text" th:field="*{name}"/>
+    </div>
+    <div class="field">
+        <label>Email</label>
+        <input type="text" th:field="*{email}"/>
+    </div>
+    <button type="submit" class="ui button">Сохранить</button>
+    <a href="/users" class="ui button">Отмена</a>
+</form>
+</body>
+</html>
